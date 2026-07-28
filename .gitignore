@@ -1,0 +1,7 @@
+# Card art is pulled from Riot's CDN, never committed.
+images/
+*.part
+
+__pycache__/
+*.pyc
+.DS_Store
