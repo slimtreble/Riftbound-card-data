@@ -22041,41 +22041,6 @@
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1d2eae793e415c5f53d7b11c335b5f0ed08c2086-744x1039.png?accountingTag=RB"
   },
   {
-    "id": "sfd-054a-221",
-    "code": "SFD-054a",
-    "publicCode": "SFD-054a/221",
-    "set": "SFD",
-    "setName": "Spiritforged",
-    "collectorNumber": 54,
-    "name": "Jax, Unmatched",
-    "baseName": "Jax",
-    "subtitle": "Unmatched",
-    "type": "Unit",
-    "supertype": "Champion",
-    "tags": [
-      "Jax",
-      "Icathia"
-    ],
-    "rarity": "Showcase",
-    "domains": [
-      "Calm"
-    ],
-    "energy": "5",
-    "might": "5",
-    "mightBonus": null,
-    "power": "1",
-    "illustrator": "League Splash Team",
-    "orientation": "portrait",
-    "isAltArt": true,
-    "isSigned": false,
-    "isVariant": true,
-    "ability": "[Deflect] (Opponents must pay {power:any} to choose me with a spell or ability.)\nEach Equipment in your hand has [Quick-Draw]. (It gains [Reaction]. When you play it, attach it to a unit you control.)",
-    "abilityHtml": "<p>[Deflect] (Opponents must pay :rb_rune_rainbow: to choose me with a spell or ability.)<br />Each Equipment in your hand has [Quick-Draw]. (It gains [Reaction]. When you play it, attach it to a unit you control.)</p>",
-    "effect": "",
-    "effectHtml": "",
-    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1d2eae793e415c5f53d7b11c335b5f0ed08c2086-744x1039.png?accountingTag=RB"
-  },
-  {
     "id": "sfd-055-221",
     "code": "SFD-055",
     "publicCode": "SFD-055/221",
@@ -24571,6 +24536,41 @@
     "effect": "",
     "effectHtml": "",
     "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e63ab3370a6e4ce4baddfba12ab92468f6cc9541-744x1039.png?accountingTag=RB"
+  },
+  {
+    "id": "sfd-119a-221",
+    "code": "SFD-119a",
+    "publicCode": "SFD-119a/221",
+    "set": "SFD",
+    "setName": "Spiritforged",
+    "collectorNumber": 119,
+    "name": "Jax, Unrelenting",
+    "baseName": "Jax",
+    "subtitle": "Unrelenting",
+    "type": "Unit",
+    "supertype": "Champion",
+    "tags": [
+      "Jax",
+      "Icathia"
+    ],
+    "rarity": "Showcase",
+    "domains": [
+      "Body"
+    ],
+    "energy": "4",
+    "might": "3",
+    "mightBonus": null,
+    "power": "1",
+    "illustrator": "League Splash Team",
+    "orientation": "portrait",
+    "isAltArt": true,
+    "isSigned": false,
+    "isVariant": true,
+    "ability": "[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for {power:any} less, even if it's already attached.)\nWhen you attach an Equipment to me, you may pay {energy:1} to draw 1.",
+    "abilityHtml": "<p>[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for :rb_rune_rainbow: less, even if it's already attached.)<br />When you attach an Equipment to me, you may pay :rb_energy_1: to draw 1.</p>",
+    "effect": "",
+    "effectHtml": "",
+    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a5796125bdb0af8ceb60cd0c5c273c6417e0f7da-744x1039.png?accountingTag=RB"
   },
   {
     "id": "sfd-120-221",
