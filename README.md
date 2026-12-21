@@ -64,15 +64,19 @@ a trap if you assume it's current tournament wording.
 | `set` / `setName` | `OGN` / `Origins` |
 | `collectorNumber` | Integer. **Not unique on its own** — see below |
 | `name` | Card name including subtitle, e.g. `Nocturne, Horrifying` |
+| `baseName` | Card's base name, before the subtitle. |
+| `subtitle` | Card's subtitle, if any. |
 | `type` | Unit, Spell, Gear, Rune, Legend, Battlefield |
 | `rarity` | Common, Uncommon, Rare, Epic, Showcase, … |
 | `domains` | Array — dual-domain cards have two |
-| `energy`, `might`, `power` | Strings, absent where the card has none |
+| `energy`, `might`, `power`, `mightBonus` | Strings, absent where the card has none |
 | `illustrator` | Artist credit |
 | `orientation` | `portrait` or `landscape` |
 | `isAltArt`, `isSigned`, `isVariant` | Filter flags |
-| `text` | Plain text, line breaks preserved, symbols as tokens |
-| `textHtml` | Riot's original HTML, symbols as `:rb_*:` codes |
+| `ability` | Plain text, line breaks preserved, symbols as tokens |
+| `abilityHtml` | Riot's original HTML, symbols as `:rb_*:` codes |
+| `effect` |  Plain text, line breaks preserved, symbols as tokens |
+| `abilityHtml` | Riot's original HTML, symbols as `:rb_*:` codes (Listed as ability on the Gallyery) |
 | `imageUrl` | Direct link to full-resolution art on Riot's CDN |
 
 ### Symbol tokens in `text`
