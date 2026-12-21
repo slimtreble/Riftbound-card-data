@@ -66,6 +66,35 @@ def val(d, *path):
     return d
 
 
+def stat(c, key):
+    """Value of a stat box such as Might Bonus, or None if the card has none."""
+    label = val(c, key, "value", "label")
+    return label if label is not None else val(c, key, "value", "id")
+
+
+def get_subtitle(c):
+    """The subtitle, whether it is a plain string or a labelled object."""
+    s = c.get("subtitle")
+    if isinstance(s, dict):
+        s = s.get("label") or val(s, "value", "label")
+    return (s or "").strip()
+
+
+def full_name(name, subtitle):
+    if not subtitle or subtitle in (name or ""):
+        return name
+    return "%s, %s" % (name, subtitle)
+
+
+def get_tags(c):
+    """Tag names, from a plain list or a labelled object holding one."""
+    node = c.get("tags")
+    if isinstance(node, dict):
+        node = node.get("tags") or node.get("values")
+    names = (t.get("label") if isinstance(t, dict) else t for t in (node or []))
+    return [n for n in names if n]
+
+
 def to_text(body):
     if not body:
         return ""
@@ -86,6 +115,7 @@ def flatten(c):
     signed = "*" in code
     alt = bool(re.match(r"^\d+[a-z]$", suffix))
     body = val(c, "text", "richText", "body") or ""
+    effect = val(c, "effect", "richText", "body") or ""
     return {
         "id": c.get("id"),
         "code": head.replace("*", ""),
@@ -93,12 +123,18 @@ def flatten(c):
         "set": val(c, "set", "value", "id"),
         "setName": val(c, "set", "value", "label"),
         "collectorNumber": c.get("collectorNumber"),
-        "name": c.get("name"),
+        "name": full_name(c.get("name"), get_subtitle(c)),
+        "baseName": c.get("name"),
+        "subtitle": get_subtitle(c),
         "type": " / ".join(t["label"] for t in (val(c, "cardType", "type") or [])),
+        "supertype": " / ".join(
+            t["label"] for t in (val(c, "cardType", "superType") or [])),
+        "tags": get_tags(c),
         "rarity": val(c, "rarity", "value", "label"),
         "domains": [d["label"] for d in (val(c, "domain", "values") or [])],
         "energy": val(c, "energy", "value", "label"),
         "might": val(c, "might", "value", "label"),
+        "mightBonus": stat(c, "mightBonus"),
         "power": val(c, "power", "value", "label"),
         "illustrator": ", ".join(
             a["label"] for a in (val(c, "illustrator", "values") or []) if a.get("label")),
@@ -106,16 +142,19 @@ def flatten(c):
         "isAltArt": alt,
         "isSigned": signed,
         "isVariant": alt or signed,
-        "text": to_text(body),
-        "textHtml": body,
+        "ability": to_text(body),
+        "abilityHtml": body,
+        "effect": to_text(effect),
+        "effectHtml": effect,
         "imageUrl": val(c, "cardImage", "url") or "",
     }
 
 
 CSV_COLS = ["code", "publicCode", "set", "setName", "collectorNumber", "name",
-            "type", "rarity", "domains", "energy", "might", "power",
-            "illustrator", "isAltArt", "isSigned", "isVariant", "text",
-            "imageUrl"]
+            "baseName", "subtitle", "type",
+            "supertype", "tags", "rarity", "domains", "energy", "might", "mightBonus",
+            "power", "illustrator", "isAltArt", "isSigned", "isVariant",
+            "ability", "effect", "imageUrl"]
 
 
 def main():
@@ -139,6 +178,7 @@ def main():
         for c in cards:
             row = dict(c)
             row["domains"] = "|".join(c["domains"])
+            row["tags"] = "|".join(c["tags"])
             w.writerow(row)
 
     sets = {}
@@ -146,6 +186,11 @@ def main():
         sets[c["set"]] = sets.get(c["set"], 0) + 1
     print("wrote cards.json and cards.csv")
     print("by set:", sets)
+    for key in ("mightBonus", "ability", "effect"):
+        print("with %s:" % key, sum(1 for c in cards if c[key] not in (None, "")))
+    print("with subtitle:", sum(1 for c in cards if c["subtitle"]))
+    print("with supertype:", sum(1 for c in cards if c["supertype"]))
+    print("with tags:", sum(1 for c in cards if c["tags"]))
     print("variants:", sum(1 for c in cards if c["isVariant"]))
 
 
