@@ -3,11 +3,11 @@
 Complete, machine-readable card data for the **Riftbound** TCG — every set,
 pulled straight from Riot's own official card gallery.
 
-**1,180 cards** across Origins, Proving Grounds, Spiritforged, Unleashed and
-Vendetta, including alternate arts and signed printings, each flagged so you can
-filter them out.
+**1,408 cards** across Origins, Proving Grounds, Spiritforged, Unleashed,
+Vendetta and Radiance, including alternate arts and signed printings, each
+flagged so you can filter them out.
 
-- **`cards.json`** — full dataset, ~1 MB
+- **`cards.json`** — full dataset, ~1.6 MB
 - **`cards.csv`** — same data, spreadsheet-friendly
 - **`fetch_cards.py`** — regenerates both from the live gallery
 - **`download_images.py`** — pulls card art from Riot's CDN on demand
@@ -73,13 +73,13 @@ a trap if you assume it's current tournament wording.
 | `illustrator` | Artist credit |
 | `orientation` | `portrait` or `landscape` |
 | `isAltArt`, `isSigned`, `isVariant` | Filter flags |
-| `ability` | Plain text, line breaks preserved, symbols as tokens |
+| `ability` | Plain text, line breaks preserved, symbols as tokens (listed as Ability on the Gallery) |
 | `abilityHtml` | Riot's original HTML, symbols as `:rb_*:` codes |
-| `effect` |  Plain text, line breaks preserved, symbols as tokens |
-| `abilityHtml` | Riot's original HTML, symbols as `:rb_*:` codes (Listed as ability on the Gallyery) |
+| `effect` | Plain text, line breaks preserved, symbols as tokens |
+| `effectHtml` | Riot's original HTML, symbols as `:rb_*:` codes |
 | `imageUrl` | Direct link to full-resolution art on Riot's CDN |
 
-### Symbol tokens in `text`
+### Symbol tokens in `ability` and `effect`
 
 | Token | Meaning |
 |---|---|
@@ -89,8 +89,8 @@ a trap if you assume it's current tournament wording.
 | `{might}` | Might |
 | `{exhaust}` | Exhaust |
 
-`textHtml` keeps Riot's raw `:rb_rune_fury:` style codes if you'd rather map them
-yourself.
+`abilityHtml` and `effectHtml` keep Riot's raw `:rb_rune_fury:` style codes if
+you'd rather map them yourself.
 
 ### Gotcha: collector numbers are not unique
 
